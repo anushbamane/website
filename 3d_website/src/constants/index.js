@@ -129,7 +129,6 @@ export const experiences = [
     {
         title: "",
         company_name: "",
-        icon: ,
         iconBg: "#fbc3bc",
         date: "",
         points: [
@@ -138,8 +137,7 @@ export const experiences = [
     },
     {
         title: "",
-        company_name: "",
-        icon: ,
+        company_name: "", 
         iconBg: "#b7e4c7",
         date: "",
         points: [
@@ -149,7 +147,6 @@ export const experiences = [
     {
         title: "",
         company_name: "",
-        icon: ,
         iconBg: "#a2d2ff",
         date: "",
         points: [
