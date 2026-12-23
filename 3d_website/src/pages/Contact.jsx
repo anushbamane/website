@@ -21,6 +21,19 @@ const Contact = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+
+    // Validate email before sending
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+    if (!emailRegex.test(form.email.trim())) {
+      showAlert({
+        show: true,
+        text: 'Please enter a valid email address.',
+        type: 'danger'
+      });
+      return;
+    }
+
     setIsLoading(true);
     setCurrentAnimation('hit');
 
@@ -37,6 +50,7 @@ const Contact = () => {
       import.meta.env.VITE_APP_EMAILJS_PUBLIC_KEY
     ).then(() => {
       setIsLoading(false);
+
       showAlert({
         show: true,
         text: 'Message sent successfully!',
@@ -144,6 +158,7 @@ const Contact = () => {
         >
           <directionalLight intensity={2.5} position={[0, 0, 1]} />
           <ambientLight intensity={0.4} />
+
           <Suspense fallback={<Loader />}>
             <Fox
               currentAnimation={currentAnimation}
