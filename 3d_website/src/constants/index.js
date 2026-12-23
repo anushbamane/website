@@ -117,7 +117,7 @@ export const experiences = [
         company_name: "Wazuh",
         icon: wazuh,
         iconBg: "#accbe1",
-        date: "Sept 2026 - Oct 2027",
+        date: "Sept 2026 - Present",
         points: [
             "Deployed and configured a Wazuh SIEM home lab with Windows and Linux endpoints.",
             "Monitored Windows security and Sysmon logs for suspicious activities.",
