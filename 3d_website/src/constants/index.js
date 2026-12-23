@@ -174,7 +174,7 @@ export const projects = [
     {
         iconUrl: wazuh1,
         theme: 'btn-back-cyan',
-        name: 'Wazuh Monitoring home lab',
+        name: 'Wazuh SOC Home Lab',
         description: 'Built a home SOC lab using Wazuh to monitor Windows and Linux endpoints, investigate security events, implement custom detection rules, and perform security monitoring.',
         link: 'https://github.com/anushbamane/soc-wazuh-home-lab/',
     },
