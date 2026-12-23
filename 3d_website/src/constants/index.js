@@ -11,7 +11,8 @@ import {
     linkedin,
     mongodb,
     wazuh1,
-    threads
+    threads,
+    nmap
 } from "../assets/icons";
 
 export const skills = [
@@ -41,9 +42,9 @@ export const skills = [
         type: "Frontend",
     },
     {
-        imageUrl: mongodb,
-        name: "MongoDB",
-        type: "Database",
+        imageUrl: nmap,
+        name: "Nmap",
+        type: "network reconnaissance",
     }
 ];
 
