@@ -1,6 +1,6 @@
 //my skills should be here like projects and the certs i achieved 
 
-import { meta, shopify, wazuh, tesla } from "../assets/images";
+import { wazuh } from "../assets/images";
 import {
     car,
     contact,
