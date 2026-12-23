@@ -1,40 +1,24 @@
-//my skills should be here like projects and the certs i achieved 
 
 import { wazuh } from "../assets/images";
 import {
     contact,
     css,
     estate,
-    express,
     git,
     github,
     html,
     javascript,
     linkedin,
     mongodb,
-    motion,
-    mui,
-    nextjs,
-    nodejs,
     wazuh1,
-    react,
-    redux,
-    sass,
-    tailwindcss,
-    threads,
-    typescript
+    threads
 } from "../assets/icons";
 
 export const skills = [
     {
-        imageUrl: css,
-        name: "CSS",
-        type: "Frontend",
-    },
-    {
-        imageUrl: express,
-        name: "Express",
-        type: "Backend",
+        imageUrl: github,
+        name: "GitHub",
+        type: "Version Control",
     },
     {
         imageUrl: git,
@@ -42,13 +26,13 @@ export const skills = [
         type: "Version Control",
     },
     {
-        imageUrl: github,
-        name: "GitHub",
-        type: "Version Control",
-    },
-    {
         imageUrl: html,
         name: "HTML",
+        type: "Frontend",
+    },
+    {
+        imageUrl: css,
+        name: "CSS",
         type: "Frontend",
     },
     {
@@ -60,51 +44,6 @@ export const skills = [
         imageUrl: mongodb,
         name: "MongoDB",
         type: "Database",
-    },
-    {
-        imageUrl: motion,
-        name: "Motion",
-        type: "Animation",
-    },
-    {
-        imageUrl: mui,
-        name: "Material-UI",
-        type: "Frontend",
-    },
-    {
-        imageUrl: nextjs,
-        name: "Next.js",
-        type: "Frontend",
-    },
-    {
-        imageUrl: nodejs,
-        name: "Node.js",
-        type: "Backend",
-    },
-    {
-        imageUrl: react,
-        name: "React",
-        type: "Frontend",
-    },
-    {
-        imageUrl: redux,
-        name: "Redux",
-        type: "State Management",
-    },
-    {
-        imageUrl: sass,
-        name: "Sass",
-        type: "Frontend",
-    },
-    {
-        imageUrl: tailwindcss,
-        name: "Tailwind CSS",
-        type: "Frontend",
-    },
-    {
-        imageUrl: typescript,
-        name: "TypeScript",
-        type: "Frontend",
     }
 ];
 
@@ -175,7 +114,7 @@ export const projects = [
         iconUrl: wazuh1,
         theme: 'btn-back-cyan',
         name: 'Wazuh SOC Home Lab',
-        description: 'Built a home SOC lab using Wazuh to monitor Windows and Linux endpoints, investigate security events, implement custom detection rules, and perform security monitoring.',
+        description: 'Built a Wazuh-based home SOC lab to monitor Windows 11 endpoint activity, collect and analyze security events, develop custom detection rules, and investigate suspicious activities using Sysmon and Windows Security logs. Documented four security investigations and mapped detections to MITRE ATT&CK.',
         link: 'https://github.com/anushbamane/soc-wazuh-home-lab/',
     },
     {
