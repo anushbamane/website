@@ -2,7 +2,6 @@
 
 import { wazuh } from "../assets/images";
 import {
-    car,
     contact,
     css,
     estate,
