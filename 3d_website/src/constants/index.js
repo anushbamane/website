@@ -186,34 +186,6 @@ export const projects = [
         theme: 'btn-back-green',
         name: '2D Game Development',
         description: 'Created a 2d game using Godot engine, implementing game mechanics, physics, and inventory system to provide an engaging gaming experience.',
-        link: 'https://github.com/adrianhajdin/threads',
-    },
-    {
-        iconUrl: estate,
-        theme: 'btn-back-blue',
-        name: '3D Isometric Room',
-        description: 'Designed and developed a 3D isometric room using Blender.',
-        link: 'https://github.com/adrianhajdin/project_next13_car_showcase',
-    },
-    {
-        iconUrl: snapgram,
-        theme: 'btn-back-pink',
-        name: 'Full Stack Instagram Clone',
-        description: 'Built a complete clone of Instagram, allowing users to share photos and connect with friends in a familiar social media environment.',
-        link: 'https://github.com/adrianhajdin/social_media_app',
-    },
-    {
-        iconUrl: car,
-        theme: 'btn-back-black',
-        name: 'Real-Estate Application',
-        description: 'Developed a web application for real estate listings, facilitating property searches and connecting buyers with sellers.',
-        link: 'https://github.com/adrianhajdin/projects_realestate',
-    },
-    {
-        iconUrl: summiz,
-        theme: 'btn-back-yellow',
-        name: 'AI Summarizer Application',
-        description: 'App that leverages AI to automatically generate concise & informative summaries from lengthy text content, or blogs.',
-        link: 'https://github.com/adrianhajdin/project_ai_summarizer',
+        link: '',
     }
 ];
