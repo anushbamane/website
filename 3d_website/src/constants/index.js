@@ -9,7 +9,6 @@ import {
     html,
     javascript,
     linkedin,
-    mongodb,
     wazuh1,
     threads,
     nmap

@@ -26,7 +26,24 @@ import arrow from './arrow.svg'
 import contact from './contact.svg'
 import soundon from './soundon.png'
 import soundoff from './soundoff.png'
+
+// Cybersecurity icons
+import burpsuite from './burpsuite.svg'
+import fim from './fim.svg'
+import gobuster from './gobuster.svg'
+import incident from './incident.svg'
+import john from './john.svg'
+import linux from './linux.svg'
+import loganalysis from './loganalysis.svg'
+import metasploit from './metasploit.svg'
+import mitre from './mitre.svg'
+import networkrecon from './networkrecon.svg'
 import nmap from './nmap.svg'
+import snort from './snort.svg'
+import splunk from './splunk.svg'
+import sysmon from './sysmon.svg'
+import windows11 from './windows11.svg'
+import wireshark from './wireshark.svg'
 
 export {
     css,
@@ -57,5 +74,22 @@ export {
     contact,
     soundon,
     soundoff,
-    nmap
+
+    // Cybersecurity icons
+    burpsuite,
+    fim,
+    gobuster,
+    incident,
+    john,
+    linux,
+    loganalysis,
+    metasploit,
+    mitre,
+    networkrecon,
+    nmap,
+    snort,
+    splunk,
+    sysmon,
+    windows11,
+    wireshark
 }
