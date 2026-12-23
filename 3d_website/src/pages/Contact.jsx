@@ -49,7 +49,7 @@ const Contact = () => {
       setIsLoading(false);
       setCurrentAnimation('idle')
       console.log(error);
-      showAlert({ show: ture, text: ' i didnt receive your message ', type: 'danger' })
+      showAlert({ show: true, text: ' i didnt receive your message ', type: 'danger' })
     }) 
   };
 
