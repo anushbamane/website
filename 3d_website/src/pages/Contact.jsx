@@ -1,4 +1,5 @@
-import React, { Suspense, useRef, useState } from 'react'
+
+import React, { Suspense, useState } from 'react'
 import emailjs from '@emailjs/browser'
 import { Canvas } from '@react-three/fiber';
 
@@ -8,16 +9,16 @@ import useAlert from '../hooks/useAlert';
 import Alert from '../components/Alert';
 
 const Contact = () => {
-  const formRef = useRef(null);
-  const [form, setForm] = useState({ name: '', email: '', message: ''})
+  const [form, setForm] = useState({ name: '', email: '', message: '' });
   const [isLoading, setIsLoading] = useState(false);
   const [currentAnimation, setCurrentAnimation] = useState('idle');
-  
+
   const { alert, showAlert, hideAlert } = useAlert();
 
   const handleChange = (e) => {
-    setForm({ ...form, [e.target.name]: e.target.value })
+    setForm({ ...form, [e.target.name]: e.target.value });
   };
+
   const handleSubmit = (e) => {
     e.preventDefault();
     setIsLoading(true);
@@ -36,21 +37,29 @@ const Contact = () => {
       import.meta.env.VITE_APP_EMAILJS_PUBLIC_KEY
     ).then(() => {
       setIsLoading(false);
-      showAlert({ show: true, text: 'Message sent successfully!', type: 'success' })
+      showAlert({
+        show: true,
+        text: 'Message sent successfully!',
+        type: 'success'
+      });
 
       setTimeout(() => {
         hideAlert();
-        setCurrentAnimation('idle')
-        setForm({ name: '', email: '', message: ''});
-      }, [3000])
-
+        setCurrentAnimation('idle');
+        setForm({ name: '', email: '', message: '' });
+      }, 3000);
 
     }).catch((error) => {
       setIsLoading(false);
-      setCurrentAnimation('idle')
-      console.log(error);
-      showAlert({ show: true, text: ' i didnt receive your message ', type: 'danger' })
-    }) 
+      setCurrentAnimation('idle');
+      console.error('EmailJS error:', error);
+
+      showAlert({
+        show: true,
+        text: 'Unable to send your message. Please try again.',
+        type: 'danger'
+      });
+    });
   };
 
   const handleFocus = () => setCurrentAnimation('walk');
@@ -59,27 +68,27 @@ const Contact = () => {
   return (
     <section className="relative flex lg:flex-row flex-col max-container h-[100vh]">
       {alert.show && <Alert {...alert} />}
-      
+
       <div className="flex-1 min-w-[50%] flex flex-col">
-        <h1 className="head-text"> Get In Touch</h1>
-      
-        <form 
+        <h1 className="head-text">Get In Touch</h1>
+
+        <form
           className="w-full flex flex-col gap-7 mt-14"
           onSubmit={handleSubmit}
-        >  
+        >
           <label className="text-black-500 font-semibold">
             Name
             <input
               type="text"
               name="name"
               className="input"
-              placeholder="pepo"
+              placeholder="Your name"
               required
               value={form.name}
               onChange={handleChange}
               onFocus={handleFocus}
               onBlur={handleBlur}
-            />  
+            />
           </label>
 
           <label className="text-black-500 font-semibold">
@@ -88,13 +97,13 @@ const Contact = () => {
               type="email"
               name="email"
               className="input"
-              placeholder="pepo@gmail.com"
+              placeholder="you@example.com"
               required
               value={form.email}
               onChange={handleChange}
               onFocus={handleFocus}
               onBlur={handleBlur}
-            />  
+            />
           </label>
 
           <label className="text-black-500 font-semibold">
@@ -103,14 +112,15 @@ const Contact = () => {
               name="message"
               rows={4}
               className="textarea"
-              placeholder="Let me know what you are saying"
+              placeholder="Write your message here..."
               required
               value={form.message}
               onChange={handleChange}
               onFocus={handleFocus}
               onBlur={handleBlur}
-            />  
+            />
           </label>
+
           <button
             type="submit"
             className="btn"
@@ -137,16 +147,15 @@ const Contact = () => {
           <Suspense fallback={<Loader />}>
             <Fox
               currentAnimation={currentAnimation}
-              position={[0.5, 0.35,0]}
+              position={[0.5, 0.35, 0]}
               rotation={[12.6, -0.6, 0]}
               scale={[0.6, 0.6, 0.6]}
             />
           </Suspense>
         </Canvas>
-
       </div>
     </section>
-  )
-}
+  );
+};
 
-export default Contact
+export default Contact;
