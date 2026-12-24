@@ -8,6 +8,7 @@ const Fox = ({ currentAnimation, ...props }) => {
   const group = useRef()
   const { nodes, materials, animations } = useGLTF(scene)
   const { actions } = useAnimations(animations, group)
+  console.log('Fox animations:', Object.keys(actions));
   
   useEffect(() => {
     Object.values(actions).forEach((action) => action.stop());
