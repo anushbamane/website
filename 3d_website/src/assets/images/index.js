@@ -5,7 +5,6 @@ import tesla from './tesla.png'
 import logo from './logo.svg'
 
 export {
-    hero,
     meta,
     shopify,
     wazuh,
