@@ -1,4 +1,3 @@
-import hero from './hero.jpg'
 import meta from './meta.png'
 import shopify from './shopify.png'
 import wazuh from './wazuh.png'
