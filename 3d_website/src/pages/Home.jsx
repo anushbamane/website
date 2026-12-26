@@ -84,7 +84,7 @@ const Home = () => {
       <Canvas
         dpr={[1, 1.5]}
         performance={{ min: 0.5 }}
-        style={{ touchAction: 'none' }}
+        style={{ touchAction: 'pan-y' }}
         className={`w-full h-screen bg-transparent touch-pan-y ${
           isRotating ? 'cursor-grabbing' : 'cursor-grab'
         }`}
