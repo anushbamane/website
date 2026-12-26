@@ -49,9 +49,14 @@ const Home = () => {
       {currentStage !== 0 && (<HomeInfo currentStage={currentStage} />)}
     </div>
 
-      <Canvas 
-        className={`w-full h-screen bg-transparent ${isRotating ? 'cursor-grabbing' : 'cursor-grab'}` }
-         camera={{ near: 0.1, far: 1000 }}> 
+      <Canvas
+        dpr={[1, 1.5]}
+        performance={{ min: 0.5 }}
+        className={`w-full h-screen bg-transparent ${
+          isRotating ? 'cursor-grabbing' : 'cursor-grab'
+        }`}
+        camera={{ near: 0.1, far: 1000 }}
+      >
         
         <Suspense fallback={<Loader />}>
           <directionalLight position={[5, 1, 1]} intensity={2} />
