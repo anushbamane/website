@@ -27,12 +27,26 @@ const Contact = () => {
 
     if (submissionLock.current) return;
 
-    // Validate email before sending
+    // Validate form fields
+    const name = form.name.trim();
+    const email = form.email.trim();
+    const message = form.message.trim();
+    
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-    if (!emailRegex.test(form.email.trim())) {
+    let errorMessage = '';
+
+    if (name.length < 2 || name.length > 50) {
+      errorMessage = 'Name must be between 2 and 50 characters.';
+    } else if (email.length > 254 || !emailRegex.test(email)) {
+      errorMessage = 'Please enter a valid email address.';
+    } else if (message.length < 10 || message.length > 1000) {
+      errorMessage = 'Message must be between 10 and 1000 characters.';
+    }
+
+    if (errorMessage) {
       showAlert({
-        text: 'Please enter a valid email address.',
+        text: errorMessage,
         type: 'danger'
       });
 
@@ -51,11 +65,11 @@ const Contact = () => {
       import.meta.env.VITE_APP_EMAILJS_SERVICE_ID,
       import.meta.env.VITE_APP_EMAILJS_TEMPLATE_ID,
       {
-        from_name: form.name,
+        from_name: name,
         to_name: "pepo",
-        from_email: form.email,
+        from_email: email,
         to_email: 'contact@pepo.com',
-        message: form.message
+        message: message
       },
       import.meta.env.VITE_APP_EMAILJS_PUBLIC_KEY
     )
@@ -116,6 +130,8 @@ const Contact = () => {
               name="name"
               className="input"
               placeholder="Your name"
+              minLength={2}
+              maxLength={50}
               required
               value={form.name}
               onChange={handleChange}
@@ -131,6 +147,7 @@ const Contact = () => {
               name="email"
               className="input"
               placeholder="you@example.com"
+              maxLength={254}
               required
               value={form.email}
               onChange={handleChange}
@@ -146,6 +163,8 @@ const Contact = () => {
               rows={4}
               className="textarea"
               placeholder="Write your message here..."
+              minLength={10}
+              maxLength={1000}
               required
               value={form.message}
               onChange={handleChange}
