@@ -19,6 +19,7 @@ const Island = ({ isRotating, setIsRotating, setCurrentStage, ...props }) => {
   const handlePointerDown = useCallback((e) => {
     e.stopPropagation();
     e.preventDefault();
+    e.currentTarget.setPointerCapture(e.pointerId);
     setIsRotating(true);
 
     const clientX = e.touches
@@ -73,7 +74,7 @@ const Island = ({ isRotating, setIsRotating, setCurrentStage, ...props }) => {
     if (!isRotating) {
       rotationSpeed.current *= dampingFactor;
 
-      if (Math.abs(rotationSpeed.current) > 0.0001) {
+      if (Math.abs(rotationSpeed.current) < 0.0001) {
         rotationSpeed.current = 0;
       }
 
@@ -81,7 +82,8 @@ const Island = ({ isRotating, setIsRotating, setCurrentStage, ...props }) => {
     } else {
       const rotation = islandRef.current.rotation.y;
 
-      const normalizedRotation = ((rotation % (2 * Math.PI)) + (2 * Math.PI)) % (2 * Math.PI);
+      const normalizedRotation =
+        ((rotation % (2 * Math.PI)) + (2 * Math.PI)) % (2 * Math.PI);
 
       switch (true) {
         case normalizedRotation >= 5.45 && normalizedRotation < 5.85:
@@ -100,13 +102,16 @@ const Island = ({ isRotating, setIsRotating, setCurrentStage, ...props }) => {
           setCurrentStage(0);
       }
     }
-  })
+  });
 
   useEffect(() => {
     const canvas = gl.domElement;
+
     canvas.addEventListener('pointerdown', handlePointerDown);
     canvas.addEventListener('pointerup', handlePointerUp);
     canvas.addEventListener('pointermove', handlePointerMove);
+    canvas.addEventListener('pointercancel', handlePointerUp);
+
     document.addEventListener('keydown', handleKeyDown);
     document.addEventListener('keyup', handleKeyUp);
 
@@ -114,10 +119,19 @@ const Island = ({ isRotating, setIsRotating, setCurrentStage, ...props }) => {
       canvas.removeEventListener('pointerdown', handlePointerDown);
       canvas.removeEventListener('pointerup', handlePointerUp);
       canvas.removeEventListener('pointermove', handlePointerMove);
+      canvas.removeEventListener('pointercancel', handlePointerUp);
+
       document.removeEventListener('keydown', handleKeyDown);
       document.removeEventListener('keyup', handleKeyUp);
-    }
-  }, [gl, handlePointerDown, handlePointerUp, handlePointerMove, handleKeyDown, handleKeyUp])
+    };
+  }, [
+    gl,
+    handlePointerDown,
+    handlePointerUp,
+    handlePointerMove,
+    handleKeyDown,
+    handleKeyUp
+  ]);
 
   return (
     <a.group ref={islandRef} {...props}>
