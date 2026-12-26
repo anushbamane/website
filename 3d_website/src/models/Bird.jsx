@@ -9,8 +9,8 @@ const Bird = () => {
   const { actions } = useAnimations(animations, birdRef);
 
   useEffect(() => {
-    actions['Take 001'].play();
-  }, []);
+    actions['Take 001']?.play();
+  }, [actions]);
 
   useFrame(({ clock, camera }) => {
     //using math sin shit to make the bird bob up and down

@@ -15,7 +15,7 @@ const Home = () => {
   
 
   const adjustIslandForScreenSize = () => {
-    let screenScale = null;
+    let screenScale;
     let screenPosition = [0, -6.5, -43];
     let rotation = [0.1, 4.7, 0];
 

@@ -1,5 +1,5 @@
 
-import { useRef, useEffect } from 'react'
+import { useRef, useEffect, useCallback } from 'react'
 import { useGLTF } from '@react-three/drei'
 import { useFrame, useThree } from '@react-three/fiber'
 import { a } from '@react-spring/three'
@@ -16,44 +16,44 @@ const Island = ({ isRotating, setIsRotating, setCurrentStage, ...props }) => {
   const rotationSpeed = useRef(0);
   const dampingFactor = 0.95;
   
-  const handlePointerDown = (e) => {
+  const handlePointerDown = useCallback((e) => {
     e.stopPropagation();
     e.preventDefault();
     setIsRotating(true);
 
-    const clientX = e.touches 
-      ? e.touches[0].clientX 
+    const clientX = e.touches
+      ? e.touches[0].clientX
       : e.clientX;
 
     lastX.current = clientX;
-  }
+  }, [setIsRotating]);  
 
-  const handlePointerUp = (e) => {
+  const handlePointerUp = useCallback((e) => {
     e.stopPropagation();
     e.preventDefault();
     setIsRotating(false);
-  }
+  }, [setIsRotating]);
 
-  const handlePointerMove = (e) => {
+  const handlePointerMove = useCallback((e) => {
     e.stopPropagation();
     e.preventDefault();
 
     if (isRotating) {
-      const clientX = e.touches 
-      ? e.touches[0].clientX 
-      : e.clientX;
+      const clientX = e.touches
+        ? e.touches[0].clientX
+        : e.clientX;
 
-    const delta = (clientX - lastX.current) / viewport.width;
+      const delta = (clientX - lastX.current) / viewport.width;
 
-    islandRef.current.rotation.y += delta * 0.01 * Math.PI;
-    lastX.current = clientX;
-    rotationSpeed.current = delta * 0.01 * Math.PI;
+      islandRef.current.rotation.y += delta * 0.01 * Math.PI;
+      lastX.current = clientX;
+      rotationSpeed.current = delta * 0.01 * Math.PI;
     }
-  }
+  }, [isRotating, viewport.width]);
 
-  const handleKeyDown = (e) => {
+  const handleKeyDown = useCallback((e) => {
     if (e.key === 'ArrowLeft') {
-      if(!isRotating) setIsRotating(true);
+      if (!isRotating) setIsRotating(true);
       islandRef.current.rotation.y += 0.01 * Math.PI;
       rotationSpeed.current = 0.0125;
     } else if (e.key === 'ArrowRight') {
@@ -61,13 +61,13 @@ const Island = ({ isRotating, setIsRotating, setCurrentStage, ...props }) => {
       islandRef.current.rotation.y -= 0.01 * Math.PI;
       rotationSpeed.current = -0.0125;
     }
-  }
+  }, [isRotating, setIsRotating]);
 
-  const handleKeyUp = (e) => {
+  const handleKeyUp = useCallback((e) => {
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
       setIsRotating(false);
     }
-  }
+  }, [setIsRotating]);
 
   useFrame(() => {
     if (!isRotating) {
@@ -117,7 +117,7 @@ const Island = ({ isRotating, setIsRotating, setCurrentStage, ...props }) => {
       document.removeEventListener('keydown', handleKeyDown);
       document.removeEventListener('keyup', handleKeyUp);
     }
-  }, [gl, handlePointerDown, handlePointerUp, handlePointerMove])
+  }, [gl, handlePointerDown, handlePointerUp, handlePointerMove, handleKeyDown, handleKeyUp])
 
   return (
     <a.group ref={islandRef} {...props}>
