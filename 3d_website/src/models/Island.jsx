@@ -33,6 +33,9 @@ const Island = ({ isRotating, setIsRotating, setCurrentStage, ...props }) => {
   const handlePointerUp = useCallback((e) => {
     e.stopPropagation();
     e.preventDefault();
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    }
     setIsRotating(false);
   }, [setIsRotating]);
 

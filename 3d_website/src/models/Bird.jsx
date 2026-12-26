@@ -9,7 +9,13 @@ const Bird = () => {
   const { actions } = useAnimations(animations, birdRef);
 
   useEffect(() => {
-    actions['Take 001']?.play();
+    const birdAnimation = actions['Take 001'];
+
+    birdAnimation?.reset().play();
+
+    return () => {
+      birdAnimation?.stop();
+    };
   }, [actions]);
 
   useFrame(({ clock, camera }, delta) => {
