@@ -31,6 +31,11 @@ const Contact = () => {
         text: 'Please enter a valid email address.',
         type: 'danger'
       });
+
+      setTimeout(() => {
+      hideAlert();
+      }, 3000);
+
       return;
     }
 
