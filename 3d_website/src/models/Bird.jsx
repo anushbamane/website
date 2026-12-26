@@ -12,7 +12,7 @@ const Bird = () => {
     actions['Take 001']?.play();
   }, [actions]);
 
-  useFrame(({ clock, camera }) => {
+  useFrame(({ clock, camera }, delta) => {
     //using math sin shit to make the bird bob up and down
     birdRef.current.position.y = Math.sin(clock.elapsedTime) * 0.2 + 2;
     
@@ -22,12 +22,14 @@ const Bird = () => {
       birdRef.current.rotation.y = 0;
     }
 
-    if(birdRef.current.rotation.y === 0) {
-      birdRef.current.position.x += 0.01;
-      birdRef.current.position.z -= 0.01;
-    } else{
-      birdRef.current.position.x -= 0.01;
-      birdRef.current.position.z += 0.01;
+    const movement = 0.6 * delta;
+
+    if (birdRef.current.rotation.y === 0) {
+      birdRef.current.position.x += movement;
+      birdRef.current.position.z -= movement;
+    } else {
+      birdRef.current.position.x -= movement;
+      birdRef.current.position.z += movement;
     }
   })
   
