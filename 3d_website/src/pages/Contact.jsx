@@ -1,5 +1,5 @@
 
-import React, { Suspense, useState } from 'react'
+import { Suspense, useState, useRef } from 'react'
 import emailjs from '@emailjs/browser'
 import { Canvas } from '@react-three/fiber';
 
@@ -12,6 +12,9 @@ const Contact = () => {
   const [form, setForm] = useState({ name: '', email: '', message: '' });
   const [isLoading, setIsLoading] = useState(false);
   const [currentAnimation, setCurrentAnimation] = useState('idle');
+  const [isSubmitted, setIsSubmitted] = useState(false);
+
+  const submissionLock = useRef(false);
 
   const { alert, showAlert, hideAlert } = useAlert();
 
@@ -22,23 +25,25 @@ const Contact = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
 
+    if (submissionLock.current) return;
+
     // Validate email before sending
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
     if (!emailRegex.test(form.email.trim())) {
       showAlert({
-        show: true,
         text: 'Please enter a valid email address.',
         type: 'danger'
       });
 
       setTimeout(() => {
-      hideAlert();
+        hideAlert();
       }, 3000);
 
       return;
     }
 
+    submissionLock.current = true;
     setIsLoading(true);
     setCurrentAnimation('hit');
 
@@ -53,32 +58,41 @@ const Contact = () => {
         message: form.message
       },
       import.meta.env.VITE_APP_EMAILJS_PUBLIC_KEY
-    ).then(() => {
-      setIsLoading(false);
+    )
+      .then(() => {
+        setIsLoading(false);
+        setIsSubmitted(true);
 
-      showAlert({
-        show: true,
-        text: 'Message sent successfully!',
-        type: 'success'
-      });
+        showAlert({
+          text: 'Message sent successfully!',
+          type: 'success'
+        });
 
-      setTimeout(() => {
-        hideAlert();
+        setTimeout(() => {
+          hideAlert();
+          setCurrentAnimation('idle');
+          setForm({ name: '', email: '', message: '' });
+
+          setIsSubmitted(false);
+          submissionLock.current = false;
+        }, 3000);
+      })
+      .catch((error) => {
+        setIsLoading(false);
         setCurrentAnimation('idle');
-        setForm({ name: '', email: '', message: '' });
-      }, 3000);
+        submissionLock.current = false;
 
-    }).catch((error) => {
-      setIsLoading(false);
-      setCurrentAnimation('idle');
-      console.error('EmailJS error:', error);
+        console.error('EmailJS error:', error);
 
-      showAlert({
-        show: true,
-        text: 'Unable to send your message. Please try again.',
-        type: 'danger'
+        showAlert({
+          text: 'Unable to send your message. Please try again.',
+          type: 'danger'
+        });
+
+        setTimeout(() => {
+          hideAlert();
+        }, 3000);
       });
-    });
   };
 
   const handleFocus = () => setCurrentAnimation('walk');
@@ -143,11 +157,11 @@ const Contact = () => {
           <button
             type="submit"
             className="btn"
-            disabled={isLoading}
+            disabled={isLoading || isSubmitted}
             onFocus={handleFocus}
             onBlur={handleBlur}
           >
-            {isLoading ? 'Sending...' : 'Send Message'}
+            {isLoading ? 'Sending...' : isSubmitted ? 'Sent!' : 'Send Message'}
           </button>
         </form>
       </div>
