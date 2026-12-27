@@ -19,7 +19,6 @@ const Island = ({ isRotating, setIsRotating, setCurrentStage, ...props }) => {
   
   const handlePointerDown = useCallback((e) => {
     e.stopPropagation();
-    e.preventDefault();
     e.currentTarget.setPointerCapture(e.pointerId);
     setIsRotating(true);
 
@@ -32,7 +31,6 @@ const Island = ({ isRotating, setIsRotating, setCurrentStage, ...props }) => {
 
   const handlePointerUp = useCallback((e) => {
     e.stopPropagation();
-    e.preventDefault();
     if (e.currentTarget.hasPointerCapture(e.pointerId)) {
       e.currentTarget.releasePointerCapture(e.pointerId);
     }
@@ -41,7 +39,6 @@ const Island = ({ isRotating, setIsRotating, setCurrentStage, ...props }) => {
 
   const handlePointerMove = useCallback((e) => {
     e.stopPropagation();
-    e.preventDefault();
 
     if (isRotating) {
       const clientX = e.touches
