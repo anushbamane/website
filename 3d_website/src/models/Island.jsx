@@ -9,49 +9,53 @@ import islandScene from '../assets/3d/island.glb';
 const Island = ({ isRotating, setIsRotating, setCurrentStage, ...props }) => {
   const islandRef = useRef();
 
-  const {gl, viewport} = useThree();
+  const { viewport } = useThree();
   const { nodes, materials } = useGLTF(islandScene);
 
   const lastX = useRef(0);
   const rotationSpeed = useRef(0);
   const currentStageRef = useRef(1);
   const dampingFactor = 0.95;
+  const activePointerId = useRef(null);
+  const dragTarget = useRef(null);
   
   const handlePointerDown = useCallback((e) => {
-    e.stopPropagation();
-    e.currentTarget.setPointerCapture(e.pointerId);
+    const area = e.target.closest?.('.home-drag-area');
+
+    if (!area) return;
+
+    activePointerId.current = e.pointerId;
+    dragTarget.current = area;
+
+    area.setPointerCapture(e.pointerId);
+
     setIsRotating(true);
-
-    const clientX = e.touches
-      ? e.touches[0].clientX
-      : e.clientX;
-
-    lastX.current = clientX;
-  }, [setIsRotating]);  
-
-  const handlePointerUp = useCallback((e) => {
-    e.stopPropagation();
-    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
-      e.currentTarget.releasePointerCapture(e.pointerId);
-    }
-    setIsRotating(false);
+    lastX.current = e.clientX;
   }, [setIsRotating]);
 
   const handlePointerMove = useCallback((e) => {
-    e.stopPropagation();
+    if (activePointerId.current !== e.pointerId || !isRotating) return;
 
-    if (isRotating) {
-      const clientX = e.touches
-        ? e.touches[0].clientX
-        : e.clientX;
+    const delta = (e.clientX - lastX.current) / viewport.width;
 
-      const delta = (clientX - lastX.current) / viewport.width;
+    islandRef.current.rotation.y += delta * 0.01 * Math.PI;
 
-      islandRef.current.rotation.y += delta * 0.01 * Math.PI;
-      lastX.current = clientX;
-      rotationSpeed.current = delta * 0.01 * Math.PI;
-    }
+    lastX.current = e.clientX;
+    rotationSpeed.current = delta * 0.01 * Math.PI;
   }, [isRotating, viewport.width]);
+
+  const handlePointerUp = useCallback((e) => {
+    if (activePointerId.current !== e.pointerId) return;
+
+    if (dragTarget.current?.hasPointerCapture(e.pointerId)) {
+      dragTarget.current.releasePointerCapture(e.pointerId);
+    }
+
+    activePointerId.current = null;
+    dragTarget.current = null;
+
+    setIsRotating(false);
+  }, [setIsRotating]);
 
   const handleKeyDown = useCallback((e) => {
     if (e.key === 'ArrowLeft') {
@@ -113,27 +117,26 @@ const Island = ({ isRotating, setIsRotating, setCurrentStage, ...props }) => {
   });
 
   useEffect(() => {
-    const canvas = gl.domElement;
+    const target = document;
 
-    canvas.addEventListener('pointerdown', handlePointerDown);
-    canvas.addEventListener('pointerup', handlePointerUp);
-    canvas.addEventListener('pointermove', handlePointerMove);
-    canvas.addEventListener('pointercancel', handlePointerUp);
+    target.addEventListener('pointerdown', handlePointerDown);
+    target.addEventListener('pointerup', handlePointerUp);
+    target.addEventListener('pointermove', handlePointerMove);
+    target.addEventListener('pointercancel', handlePointerUp);
 
     document.addEventListener('keydown', handleKeyDown);
     document.addEventListener('keyup', handleKeyUp);
 
     return () => {
-      canvas.removeEventListener('pointerdown', handlePointerDown);
-      canvas.removeEventListener('pointerup', handlePointerUp);
-      canvas.removeEventListener('pointermove', handlePointerMove);
-      canvas.removeEventListener('pointercancel', handlePointerUp);
+      target.removeEventListener('pointerdown', handlePointerDown);
+      target.removeEventListener('pointerup', handlePointerUp);
+      target.removeEventListener('pointermove', handlePointerMove);
+      target.removeEventListener('pointercancel', handlePointerUp);
 
       document.removeEventListener('keydown', handleKeyDown);
       document.removeEventListener('keyup', handleKeyUp);
     };
   }, [
-    gl,
     handlePointerDown,
     handlePointerUp,
     handlePointerMove,
