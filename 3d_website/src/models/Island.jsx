@@ -18,23 +18,18 @@ const Island = ({ isRotating, setIsRotating, setCurrentStage, ...props }) => {
   const dampingFactor = 0.95;
   const activePointerId = useRef(null);
   const dragTarget = useRef(null);
-  
-  const handlePointerDown = useCallback((e) => {
-    const area = e.target.closest?.('.home-drag-area');
 
-    if (!area) return;
+  const handlePointerDown = useCallback((e) => {
+    if (!e.target.closest?.('.home-drag-area')) return;
 
     activePointerId.current = e.pointerId;
-    dragTarget.current = area;
-
-    area.setPointerCapture(e.pointerId);
+    lastX.current = e.clientX;
 
     setIsRotating(true);
-    lastX.current = e.clientX;
   }, [setIsRotating]);
 
   const handlePointerMove = useCallback((e) => {
-    if (activePointerId.current !== e.pointerId || !isRotating) return;
+    if (activePointerId.current !== e.pointerId) return;
 
     const delta = (e.clientX - lastX.current) / viewport.width;
 
@@ -42,18 +37,12 @@ const Island = ({ isRotating, setIsRotating, setCurrentStage, ...props }) => {
 
     lastX.current = e.clientX;
     rotationSpeed.current = delta * 0.01 * Math.PI;
-  }, [isRotating, viewport.width]);
+  }, [viewport.width]);
 
   const handlePointerUp = useCallback((e) => {
     if (activePointerId.current !== e.pointerId) return;
 
-    if (dragTarget.current?.hasPointerCapture(e.pointerId)) {
-      dragTarget.current.releasePointerCapture(e.pointerId);
-    }
-
     activePointerId.current = null;
-    dragTarget.current = null;
-
     setIsRotating(false);
   }, [setIsRotating]);
 
@@ -117,29 +106,27 @@ const Island = ({ isRotating, setIsRotating, setCurrentStage, ...props }) => {
   });
 
   useEffect(() => {
-    const target = document;
-
-    target.addEventListener('pointerdown', handlePointerDown);
-    target.addEventListener('pointerup', handlePointerUp);
-    target.addEventListener('pointermove', handlePointerMove);
-    target.addEventListener('pointercancel', handlePointerUp);
+    document.addEventListener('pointerdown', handlePointerDown);
+    window.addEventListener('pointermove', handlePointerMove);
+    window.addEventListener('pointerup', handlePointerUp);
+    window.addEventListener('pointercancel', handlePointerUp);
 
     document.addEventListener('keydown', handleKeyDown);
     document.addEventListener('keyup', handleKeyUp);
 
     return () => {
-      target.removeEventListener('pointerdown', handlePointerDown);
-      target.removeEventListener('pointerup', handlePointerUp);
-      target.removeEventListener('pointermove', handlePointerMove);
-      target.removeEventListener('pointercancel', handlePointerUp);
+      document.removeEventListener('pointerdown', handlePointerDown);
+      window.removeEventListener('pointermove', handlePointerMove);
+      window.removeEventListener('pointerup', handlePointerUp);
+      window.removeEventListener('pointercancel', handlePointerUp);
 
       document.removeEventListener('keydown', handleKeyDown);
       document.removeEventListener('keyup', handleKeyUp);
     };
   }, [
     handlePointerDown,
-    handlePointerUp,
     handlePointerMove,
+    handlePointerUp,
     handleKeyDown,
     handleKeyUp
   ]);

@@ -14,7 +14,7 @@ const InfoBox = ({ text, link, btnText }) => (
 
 const renderContent = {
     1: (
-        <h1 className="home-drag-area pointer-events-auto touch-pan-y sm:text-xl sm:leading-snug text-center neo-brutalism-blue py-4 px-8 text-white mx-5">
+        <h1 className="home-drag-area select-none pointer-events-auto touch-pan-y sm:text-xl sm:leading-snug text-center neo-brutalism-blue py-4 px-8 text-white mx-5">
         Hi, I am <span className="font-semibold">Anush</span> 👋
         <br/>
         Focused on building a career as a SOC Analyst through hands-on projects, while experimenting and creating projects <br/>
