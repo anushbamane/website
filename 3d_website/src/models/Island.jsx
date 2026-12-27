@@ -17,7 +17,6 @@ const Island = ({ isRotating, setIsRotating, setCurrentStage, ...props }) => {
   const currentStageRef = useRef(1);
   const dampingFactor = 0.95;
   const activePointerId = useRef(null);
-  const dragTarget = useRef(null);
 
   const handlePointerDown = useCallback((e) => {
     if (!e.target.closest?.('.home-drag-area')) return;
