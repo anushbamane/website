@@ -9,41 +9,52 @@ import islandScene from '../assets/3d/island.glb';
 const Island = ({ isRotating, setIsRotating, setCurrentStage, ...props }) => {
   const islandRef = useRef();
 
-  const { viewport } = useThree();
+  const {gl, viewport} = useThree();
   const { nodes, materials } = useGLTF(islandScene);
 
   const lastX = useRef(0);
   const rotationSpeed = useRef(0);
   const currentStageRef = useRef(1);
   const dampingFactor = 0.95;
-  const activePointerId = useRef(null);
-
+  
   const handlePointerDown = useCallback((e) => {
-    if (!e.target.closest?.('.home-drag-area')) return;
-
-    activePointerId.current = e.pointerId;
-    lastX.current = e.clientX;
-
+    e.stopPropagation();
+    e.preventDefault();
+    e.currentTarget.setPointerCapture(e.pointerId);
     setIsRotating(true);
+
+    const clientX = e.touches
+      ? e.touches[0].clientX
+      : e.clientX;
+
+    lastX.current = clientX;
+  }, [setIsRotating]);  
+
+  const handlePointerUp = useCallback((e) => {
+    e.stopPropagation();
+    e.preventDefault();
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    }
+    setIsRotating(false);
   }, [setIsRotating]);
 
   const handlePointerMove = useCallback((e) => {
-    if (activePointerId.current !== e.pointerId) return;
+    e.stopPropagation();
+    e.preventDefault();
 
-    const delta = (e.clientX - lastX.current) / viewport.width;
+    if (isRotating) {
+      const clientX = e.touches
+        ? e.touches[0].clientX
+        : e.clientX;
 
-    islandRef.current.rotation.y += delta * 0.01 * Math.PI;
+      const delta = (clientX - lastX.current) / viewport.width;
 
-    lastX.current = e.clientX;
-    rotationSpeed.current = delta * 0.01 * Math.PI;
-  }, [viewport.width]);
-
-  const handlePointerUp = useCallback((e) => {
-    if (activePointerId.current !== e.pointerId) return;
-
-    activePointerId.current = null;
-    setIsRotating(false);
-  }, [setIsRotating]);
+      islandRef.current.rotation.y += delta * 0.01 * Math.PI;
+      lastX.current = clientX;
+      rotationSpeed.current = delta * 0.01 * Math.PI;
+    }
+  }, [isRotating, viewport.width]);
 
   const handleKeyDown = useCallback((e) => {
     if (e.key === 'ArrowLeft') {
@@ -105,19 +116,30 @@ const Island = ({ isRotating, setIsRotating, setCurrentStage, ...props }) => {
   });
 
   useEffect(() => {
+    const canvas = gl.domElement;
+
+    canvas.addEventListener('pointerdown', handlePointerDown);
+    canvas.addEventListener('pointerup', handlePointerUp);
+    canvas.addEventListener('pointermove', handlePointerMove);
+    canvas.addEventListener('pointercancel', handlePointerUp);
 
     document.addEventListener('keydown', handleKeyDown);
     document.addEventListener('keyup', handleKeyUp);
 
     return () => {
+      canvas.removeEventListener('pointerdown', handlePointerDown);
+      canvas.removeEventListener('pointerup', handlePointerUp);
+      canvas.removeEventListener('pointermove', handlePointerMove);
+      canvas.removeEventListener('pointercancel', handlePointerUp);
 
       document.removeEventListener('keydown', handleKeyDown);
       document.removeEventListener('keyup', handleKeyUp);
     };
   }, [
+    gl,
     handlePointerDown,
-    handlePointerMove,
     handlePointerUp,
+    handlePointerMove,
     handleKeyDown,
     handleKeyUp
   ]);
