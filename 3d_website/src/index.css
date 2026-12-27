@@ -64,7 +64,7 @@ body:has(.card[data-color="green"]:hover) {
   }
 
   .info-box {
-    @apply mx-5 relative flex text-white flex-col gap-3 max-w-2xl neo-brutalism-blue pt-4 pb-12 px-8;
+    @apply pointer-events-auto touch-pan-y mx-5 relative flex text-white flex-col gap-3 max-w-2xl neo-brutalism-blue pt-4 pb-12 px-8;
   }
 
   .neo-btn {
@@ -80,9 +80,6 @@ body:has(.card[data-color="green"]:hover) {
   }
 }
 
-.info-box {
-  @apply pointer-events-auto mx-5 relative flex text-white flex-col gap-3 max-w-2xl neo-brutalism-blue pt-4 pb-12 px-8;
-}
 
 .glassmorphism {
   background: rgba(8, 116, 239, 0.07);
