@@ -17,8 +17,7 @@ const renderContent = {
         <h1 className="sm:text-xl text-base sm:leading-snug leading-snug text-center neo-brutalism-blue py-3 sm:py-4 px-2 sm:px-8 text-white mx-14">
         Hi, I am <span className="font-semibold">Anush</span> 👋
         <br/>
-        Focused on building a career as a SOC Analyst through hands-on projects, while experimenting and creating projects 
-        across game development, 3D art, and other fields of technology.
+        Building a career as a SOC Analyst through practical projects, alongside creative work in game development and 3D art.
         </h1>
     ),
     2: (
