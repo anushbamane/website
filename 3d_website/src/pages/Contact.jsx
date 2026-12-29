@@ -113,6 +113,8 @@ const Contact = () => {
   };
 
   const handleFocus = () => {
+    if (submissionLock.current) return;
+
     console.log('Focus event: walk');
     setCurrentAnimation('walk');
   };
