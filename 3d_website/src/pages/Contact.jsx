@@ -23,15 +23,15 @@ const Contact = () => {
   };
 
   const handleSubmit = (e) => {
+    console.log('Submit triggered');
     e.preventDefault();
 
     if (submissionLock.current) return;
 
-    // Validate form fields
     const name = form.name.trim();
     const email = form.email.trim();
     const message = form.message.trim();
-    
+
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
     let errorMessage = '';
@@ -60,6 +60,7 @@ const Contact = () => {
     submissionLock.current = true;
     setIsLoading(true);
     setCurrentAnimation('hit');
+    console.log('Animation set to hit');
 
     emailjs.send(
       import.meta.env.VITE_APP_EMAILJS_SERVICE_ID,
@@ -74,6 +75,8 @@ const Contact = () => {
       import.meta.env.VITE_APP_EMAILJS_PUBLIC_KEY
     )
       .then(() => {
+        console.log('Email sent successfully');
+
         setIsLoading(false);
         setIsSubmitted(true);
 
@@ -109,8 +112,18 @@ const Contact = () => {
       });
   };
 
-  const handleFocus = () => setCurrentAnimation('walk');
-  const handleBlur = () => setCurrentAnimation('idle');
+  const handleFocus = () => {
+    console.log('Focus event: walk');
+    setCurrentAnimation('walk');
+  };
+
+  const handleBlur = () => {
+    console.log('Blur event: idle');
+
+    if (submissionLock.current) return;
+
+    setCurrentAnimation('idle');
+  };
 
   return (
     <section className="relative flex lg:flex-row flex-col max-container">

@@ -8,15 +8,26 @@ const Fox = ({ currentAnimation, ...props }) => {
   const group = useRef()
   const { nodes, materials, animations } = useGLTF(scene)
   const { actions } = useAnimations(animations, group)
-  console.log('Fox animations:', Object.keys(actions));
-  
-  useEffect(() => {
-    Object.values(actions).forEach((action) => action.stop());
 
-    if(actions[currentAnimation]) {
-      actions[currentAnimation].play();
+  useEffect(() => {
+    const action = actions[currentAnimation];
+    console.log('Fox received animation:', currentAnimation);
+
+    if (!action) {
+      console.warn(`Fox animation "${currentAnimation}" not found`);
+      return;
     }
-  }, [actions, currentAnimation])
+
+    Object.values(actions).forEach((animation) => {
+      animation.stop();
+    });
+
+    action.reset().fadeIn(0.2).play();
+
+    return () => {
+      action.fadeOut(0.2);
+    };
+  }, [actions, currentAnimation]);
 
   return (
     <group ref={group} {...props} dispose={null}>
