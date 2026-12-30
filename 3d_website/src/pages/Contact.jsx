@@ -128,14 +128,14 @@ const Contact = () => {
   };
 
   return (
-    <section className="relative flex lg:flex-row flex-col max-container">
+    <section className="relative grid grid-cols-1 xl:grid-cols-2 gap-10 xl:gap-12 items-center max-container">
       {alert.show && <Alert {...alert} />}
 
-      <div className="flex-1 min-w-[50%] flex flex-col">
+      <div className="w-full min-w-0 flex flex-col">
         <h1 className="head-text">Get In Touch</h1>
 
         <form
-          className="w-full flex flex-col gap-7 mt-14"
+          className="w-full flex flex-col gap-7 mt-8 sm:mt-10 xl:mt-14"
           onSubmit={handleSubmit}
         >
           <label className="text-black-500 font-semibold">
@@ -200,7 +200,7 @@ const Contact = () => {
         </form>
       </div>
 
-      <div className="lg:w-1/2 w-full lg:h-auto md:h-[550px] h-[350px]">
+      <div className="w-full h-[350px] sm:h-[420px] xl:h-[500px]">
         <Canvas
           camera={{
             position: [0, 0, 5],
