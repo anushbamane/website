@@ -81,30 +81,39 @@ export const experiences = [
         ],
     },
     {
-        title: "",
-        company_name: "",
-        iconBg: "#fbc3bc",
-        date: "",
-        points: [
-        
-        ],
-    },
-    {
-        title: "",
-        company_name: "", 
-        iconBg: "#b7e4c7",
-        date: "",
-        points: [
-        
-        ],
-    },
-    {
-        title: "",
-        company_name: "",
+        title: "3D Isometric Room",
+        company_name: "Blender - Personal Project",
         iconBg: "#a2d2ff",
-        date: "",
+        date: "Apr 2026",
         points: [
-            
+            "Created a 3D isometric living and workspace environment using Blender.",
+            "Worked with 3D modelling, mesh editing, and object placement to build the scene.",
+            "Experimented with lighting techniques to enhance the atmosphere, depth, and visual presentation.",
+            "Combined individual 3D assets through scene composition to create a cohesive environment."
+            ],
+    },
+    {
+        title: "2D Game Development",
+        company_name: "Rage Parkour",
+        iconBg: "#b7e4c7",
+        date: "May 2025",
+        points: [
+            "Developed a 2D platformer using Godot and GDScript.",
+            "Implemented pause functionality and screen transitions.",
+            "Created parallax scrolling to add depth and movement to the game environment.",
+            "Practised structuring game scenes and implementing gameplay features."
+        ],
+    },
+    {
+        title: "2D Game Development",
+        company_name: "Knight Quest",
+        iconBg: "#fbc3bc",
+        date: "Feb 2025",
+        points: [
+            "Developed my first 2D game using Godot, learning the fundamentals of game development through hands-on experimentation.",
+            "Implemented background music and proximity-based audio, where sound volume changes depending on the player's distance from an audio source.",
+            "Experimented with 2D lighting and mesh-based elements to improve the game's visual presentation.",
+            "Gained practical experience working with game scenes, nodes, assets, and audio within Godot."
         ],
     },
 ];
