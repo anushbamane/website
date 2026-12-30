@@ -135,6 +135,7 @@ const Contact = () => {
         <h1 className="head-text">Get In Touch</h1>
 
         <form
+          aria-label="Contact form"
           className="w-full flex flex-col gap-7 mt-8 sm:mt-10 xl:mt-14"
           onSubmit={handleSubmit}
         >
