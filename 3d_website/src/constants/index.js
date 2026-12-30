@@ -3,14 +3,12 @@ import { wazuh } from "../assets/images";
 import {
     contact,
     css,
-    estate,
     git,
     github,
     html,
     javascript,
     linkedin,
     wazuh1,
-    threads,
     godot,
     blender,
 
