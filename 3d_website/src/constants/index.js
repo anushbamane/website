@@ -152,14 +152,14 @@ export const projects = [
         link: 'https://github.com/anushbamane/soc-wazuh-home-lab/',
     },
     {
-        iconUrl: threads,
-        theme: 'btn-back-green',
+        iconUrl: godot,
+        theme: 'btn-back-yellow',
         name: 'Rage Parkour — 2D Game',
         description: 'Developed a 2D platformer using Godot and GDScript, implementing pause functionality, screen transitions, and parallax scrolling.',
         link: '',
     },
     {
-        iconUrl: estate,
+        iconUrl: blender,
         theme: 'btn-back-blue',
         name: '3D Isometric Room',
         description: 'Created an isometric living and workspace environment in Blender using 3D scene composition and assets.',
