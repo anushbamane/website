@@ -117,7 +117,7 @@ export const experiences = [
         points: [
             "Developed my first 2D game using Godot, learning the fundamentals of game development through hands-on experimentation.",
             "Implemented background music and proximity-based audio, where sound volume changes depending on the player's distance from an audio source.",
-            "Experimented with 2D lighting and mesh-based elements to improve the game's visual presentation.",
+            "Worked with Godot's scenes, nodes, and scripting to understand how different game elements interact.",
             "Gained practical experience working with game scenes, nodes, assets, and audio within Godot."
         ],
     },
@@ -154,13 +154,13 @@ export const projects = [
         theme: 'btn-back-yellow',
         name: 'Rage Parkour — 2D Game',
         description: 'Developed a 2D platformer using Godot and GDScript, implementing pause functionality, screen transitions, and parallax scrolling.',
-        link: '',
+        link: 'https://github.com/anushbamane/rage-parkour-game',
     },
     {
         iconUrl: blender,
         theme: 'btn-back-blue',
         name: '3D Isometric Room',
         description: 'Created an isometric living and workspace environment in Blender using 3D scene composition and assets.',
-        link: '',
+        link: 'https://github.com/anushbamane/blender-3d-isometric-room',
     }
 ];
