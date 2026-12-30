@@ -11,6 +11,8 @@ import {
     linkedin,
     wazuh1,
     threads,
+    godot,
+    blender,
 
     // Cybersecurity icons
     burpsuite,
@@ -63,6 +65,8 @@ export const skills = [
     { imageUrl: html, name: "HTML", type: "Development" },
     { imageUrl: css, name: "CSS", type: "Development" },
     { imageUrl: javascript, name: "JavaScript", type: "Development" },
+    { imageUrl: godot, name: "Godot", type: "Development" },
+    { imageUrl: blender, name: "Blender", type: "Development" },
 ];
 
 export const experiences = [
@@ -83,6 +87,7 @@ export const experiences = [
     {
         title: "3D Isometric Room",
         company_name: "Blender - Personal Project",
+        icon: blender,
         iconBg: "#a2d2ff",
         date: "Apr 2026",
         points: [
@@ -95,6 +100,7 @@ export const experiences = [
     {
         title: "2D Game Development",
         company_name: "Rage Parkour",
+        icon: godot,
         iconBg: "#b7e4c7",
         date: "May 2025",
         points: [
@@ -107,6 +113,7 @@ export const experiences = [
     {
         title: "2D Game Development",
         company_name: "Knight Quest",
+        icon: godot,
         iconBg: "#fbc3bc",
         date: "Feb 2025",
         points: [

@@ -26,6 +26,8 @@ import arrow from './arrow.svg'
 import contact from './contact.svg'
 import soundon from './soundon.png'
 import soundoff from './soundoff.png'
+import godot from './godot.svg'
+import blender from './blender.svg'
 
 // Cybersecurity icons
 import burpsuite from './burpsuite.svg'
@@ -74,6 +76,8 @@ export {
     contact,
     soundon,
     soundoff,
+    blender,
+    godot,
 
     // Cybersecurity icons
     burpsuite,
