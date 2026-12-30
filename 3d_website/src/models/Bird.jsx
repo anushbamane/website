@@ -28,7 +28,9 @@ const Bird = () => {
       birdRef.current.rotation.y = 0;
     }
 
-    const movement = 0.6 * delta;
+    // Prevent large movement jumps after lag or background tab suspension
+    const safeDelta = Math.min(delta, 1 / 30);
+    const movement = 0.6 * safeDelta;
 
     if (birdRef.current.rotation.y === 0) {
       birdRef.current.position.x += movement;
