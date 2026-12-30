@@ -23,7 +23,7 @@ const Projects = () => {
               <div className="btn-front rounded-xl flex justify-center items-center"> 
                <img
                 src={project.iconUrl}
-                alt="Project Icon"
+                alt={`${project.name} icon`}
                 className="w-1/2 h-1/2 object-contain"
               />
               </div>
@@ -47,7 +47,8 @@ const Projects = () => {
                 </Link>
                 <img 
                   src={arrow}
-                  alt="arrow"
+                  alt=""
+                  aria-hidden="true"
                   className="w-4 h-4 object-contain"
                 />
               </div>
